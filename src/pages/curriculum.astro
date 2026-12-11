@@ -1,0 +1,33 @@
+---
+import Layout from "@/layouts/Layout.astro";
+
+import Briefcase from "@/components/icons/Briefcase.astro";
+import CodeIcon from "@/components/icons/Code.astro";
+import Experience from "@/components/Experience.astro";
+import Stack from "@/components/Stack.astro";
+import MainContainer from "@/components/MainContainer.astro";
+import TitleSection from "@/components/TitleSection.astro";
+---
+
+<Layout
+    title="Currículum | Toni Carreras | Portfolio"
+    description="Experiencia y stack de Toni Carreras: Node.js en Meeting Lawyers, Symfony y Angular en Clickedu y en la Universidad Isabel I."
+>
+    <MainContainer class="pt-28 pb-16 md:py-36">
+        <MainContainer id="experiencia">
+            <TitleSection>
+                <Briefcase class="size-8" />
+                Experiencia laboral
+            </TitleSection>
+            <Experience />
+        </MainContainer>
+
+        <MainContainer id="proyectos">
+            <TitleSection>
+                <CodeIcon class="size-7" />
+                Con qué trabajo
+            </TitleSection>
+            <Stack />
+        </MainContainer>
+    </MainContainer>
+</Layout>

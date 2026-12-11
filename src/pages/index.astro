@@ -1,11 +1,17 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import Layout from "@/layouts/Layout.astro";
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import MainContainer from "@/components/MainContainer.astro";
+import Hero from "@/components/Hero.astro";
+import Now from "@/components/Now.astro";
 ---
 
-<Layout>
-	<Welcome />
+<Layout
+  title="Toni Carreras | Desarrollador Full Stack en Barcelona"
+  description="Portfolio de Toni Carreras, desarrollador Full Stack en Barcelona especializado en Angular, Symfony y Node.js. Actualmente en Meeting Lawyers."
+>
+  <MainContainer class="pt-28 pb-16 md:py-36 flex flex-col gap-20">
+    <Hero />
+    <Now />
+  </MainContainer>
 </Layout>

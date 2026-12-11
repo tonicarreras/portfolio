@@ -1,0 +1,140 @@
+---
+import SunIcon from "./icons/Sun.astro";
+import MoonIcon from "./icons/Moon.astro";
+import SystemIcon from "./icons/System.astro";
+
+const THEMES = [
+  { value: "light", label: "Claro" },
+  { value: "dark", label: "Oscuro" },
+  { value: "system", label: "Sistema" },
+];
+---
+
+<span class="relative inline-flex overflow-hidden rounded-full p-[1px] ">
+  <span
+    class="absolute inset-[-1000%] animate-[spin_2s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#38BDF8_0%,#0C4A6E_50%,#38BDF8_100%)]"
+  ></span>
+  <button
+    id="theme-toggle-btn"
+    type="button"
+    aria-haspopup="menu"
+    aria-expanded="false"
+    aria-controls="themes-menu"
+    class="inline-flex items-center justify-center w-full px-3 py-1 text-sm rounded-full cursor-pointer backdrop-blur-3xl whitespace-nowrap text-sky-800 bg-[#0a2540] hover:bg-blue-900 dark:bg-gray-800 dark:text-sky-200 border-none hover:scale-105 transition relative"
+  >
+    <span class="sr-only">Cambiar tema</span>
+    <SunIcon id="light" class="theme-toggle-icon size-5 transition-all" />
+    <MoonIcon
+      id="dark"
+      class="theme-toggle-icon absolute size-5 transition-all"
+    />
+    <SystemIcon
+      id="system"
+      class="theme-toggle-icon absolute size-5 transition-all"
+    />
+  </button>
+</span>
+
+<div
+  id="themes-menu"
+  class="absolute hidden scale-80 top-8 right-0 text-sm p-1 min-w-[8rem] rounded-md border border-gray-100 bg-white/90 dark:bg-gray-900/90 dark:border-gray-500/20 shadow-[0_3px_10px_rgb(0,0,0,0.2)] backdrop-blur-md"
+>
+  <ul role="menu">
+    {
+      THEMES.map(({ value, label }) => (
+        <li role="none">
+          <button
+            type="button"
+            role="menuitemradio"
+            data-theme-value={value}
+            class="themes-menu-option w-full text-left text-gray-800 dark:text-white px-2 py-1.5 cursor-pointer hover:bg-neutral-400/40 dark:hover:bg-gray-500/50 rounded-sm aria-checked:font-semibold"
+          >
+            {label}
+          </button>
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<style>
+  #themes-menu.open {
+    display: inline;
+    animation: scale-up-center 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+  }
+
+  @keyframes scale-up-center {
+    from {
+      transform: scale(0.8);
+      opacity: 0;
+    }
+
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    const media = matchMedia("(prefers-color-scheme: dark)");
+    const ICON_COLORS = { light: "#fbbf24", dark: "#60a5fa", system: "#a78bfa" };
+    const getPref = () => localStorage.getItem("theme") ?? "system";
+
+    const apply = () => {
+      const pref = getPref();
+      const dark = pref === "dark" || (pref === "system" && media.matches);
+      document.documentElement.classList.toggle("dark", dark);
+
+      document.querySelectorAll(".theme-toggle-icon").forEach((el) => {
+        const active = el.id === pref;
+        el.style.scale = active ? "1" : "0";
+        if (active) el.style.color = ICON_COLORS[pref];
+      });
+      document.querySelectorAll(".themes-menu-option").forEach((el) => {
+        el.setAttribute("aria-checked", String(el.dataset.themeValue === pref));
+      });
+    };
+
+    const setOpen = (open) => {
+      document.getElementById("themes-menu")?.classList.toggle("open", open);
+      document.getElementById("theme-toggle-btn")?.setAttribute("aria-expanded", String(open));
+    };
+
+    // Se vuelve a enlazar tras cada navegación porque el header se reemplaza
+    const bind = () => {
+      const btn = document.getElementById("theme-toggle-btn");
+      if (!btn) return;
+
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        setOpen(!document.getElementById("themes-menu")?.classList.contains("open"));
+      });
+
+      document.querySelectorAll(".themes-menu-option").forEach((el) => {
+        el.addEventListener("click", () => {
+          localStorage.setItem("theme", el.dataset.themeValue);
+          apply();
+          setOpen(false);
+          btn.focus();
+        });
+      });
+
+      apply();
+    };
+
+    if (!window.__themeToggleReady) {
+      window.__themeToggleReady = true;
+      media.addEventListener("change", apply);
+      document.addEventListener("click", () => setOpen(false));
+      document.addEventListener("keydown", (e) => e.key === "Escape" && setOpen(false));
+      document.addEventListener("astro:after-swap", () => {
+        bind();
+        window.scrollTo({ left: 0, top: 0, behavior: "instant" });
+      });
+    }
+
+    bind();
+  })();
+</script>

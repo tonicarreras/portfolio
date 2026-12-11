@@ -1,0 +1,155 @@
+---
+import Tailwind from "./icons/Tailwind.astro";
+import Nx from "./icons/Nx.astro";
+import Angular from "./icons/Angular.astro";
+import Symfony from "./icons/Symfony.astro";
+import MySql from "./icons/MySql.astro";
+import GitHub from "./icons/GitHub.astro";
+import Docker from "./icons/Docker.astro";
+import Storybook from "./icons/Storybook.astro";
+import NodeJs from "./icons/NodeJs.astro";
+import SocketIo from "./icons/SocketIo.astro";
+import TypeScript from "./icons/TypeScript.astro";
+
+const STACK = [
+  {
+    group: "Frontend",
+    items: [
+      {
+        name: "Angular",
+        description:
+          "Mi framework principal. Lo uso con signals y Angular Elements para aplicaciones enterprise donde la arquitectura y la mantenibilidad son clave.",
+        class: "bg-[#1D143A] text-white",
+        icon: Angular,
+        link: "https://angular.dev/",
+      },
+      {
+        name: "TypeScript",
+        description:
+          "El lenguaje que uso tanto en el frontend con Angular como en el backend con Node.js.",
+        class: "bg-[#3178C6] text-white",
+        icon: TypeScript,
+        link: "https://www.typescriptlang.org/",
+      },
+      {
+        name: "Tailwind CSS",
+        description:
+          "Para construir interfaces consistentes y responsive sobre design tokens propios.",
+        class: "bg-[#003159] text-white",
+        icon: Tailwind,
+        link: "https://tailwindcss.com/",
+      },
+      {
+        name: "Storybook",
+        description:
+          "Para desarrollar, documentar y probar componentes aislados, en contacto directo con diseño.",
+        class: "bg-[#5E2749] text-white",
+        icon: Storybook,
+        link: "https://storybook.js.org/",
+      },
+    ],
+  },
+  {
+    group: "Backend",
+    items: [
+      {
+        name: "Node.js",
+        description:
+          "Mi día a día en Meeting Lawyers: servicios backend y comunicación en tiempo real.",
+        class: "bg-[#215732] text-white",
+        icon: NodeJs,
+        link: "https://nodejs.org/",
+      },
+      {
+        name: "Socket.IO",
+        description:
+          "Comunicación bidireccional en tiempo real para el chat y la videollamada entre usuarios y abogados.",
+        class: "bg-black text-white",
+        icon: SocketIo,
+        link: "https://socket.io/",
+      },
+      {
+        name: "Symfony",
+        description:
+          "Framework PHP con el que he construido APIs aplicando DDD, arquitectura hexagonal y CQRS sobre Doctrine.",
+        class: "bg-black text-white",
+        icon: Symfony,
+        link: "https://symfony.com/",
+      },
+      {
+        name: "MySQL",
+        description:
+          "Base de datos relacional para almacenamiento persistente, consultas optimizadas y transacciones.",
+        class: "bg-[#F6F6F6] text-[#00618A]",
+        icon: MySql,
+        link: "https://www.mysql.com/",
+      },
+    ],
+  },
+  {
+    group: "Herramientas",
+    items: [
+      {
+        name: "Nx",
+        description:
+          "Monorepos con librerías compartidas y límites claros entre módulos.",
+        class: "bg-black text-white",
+        icon: Nx,
+        link: "https://nx.dev/",
+      },
+      {
+        name: "Docker",
+        description:
+          "Entornos reproducibles y servicios aislados, tanto en desarrollo como en producción.",
+        class: "bg-[#3E6E93] text-white",
+        icon: Docker,
+        link: "https://www.docker.com/",
+      },
+      {
+        name: "GitHub",
+        description:
+          "Control de versiones, revisiones de código y automatización con CI/CD.",
+        class: "bg-black text-white",
+        icon: GitHub,
+        link: "https://github.com/",
+      },
+    ],
+  },
+];
+---
+
+<div class="flex flex-col gap-y-16">
+  {
+    STACK.map(({ group, items }) => (
+      <section>
+        <h3 class="text-xl font-semibold mb-6 mt-4 text-gray-800 dark:text-gray-100">
+          {group}
+        </h3>
+        <ul class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {items.map(({ name, description, class: tagClass, icon: Icon, link }) => (
+            <li>
+              <a
+                href={link}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="relative h-full border border-gray-200 dark:border-gray-700 rounded-lg p-6 bg-white dark:bg-gray-800/50 transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl group overflow-hidden block"
+              >
+                <div class="flex items-center gap-x-3 mb-4">
+                  <span
+                    class={`flex items-center gap-x-2 rounded-full text-sm ${tagClass} py-2 px-4 whitespace-nowrap`}
+                  >
+                    <Icon class="size-5" />
+                    {name}
+                  </span>
+                </div>
+                <p class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">
+                  {description}
+                </p>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</div>

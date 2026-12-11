@@ -1,0 +1,69 @@
+---
+import ExperienceItem from "./ExperienceItem.astro";
+
+const EXPERIENCE = [
+  {
+    date: "Junio 2026 - Actualidad",
+    title: "Desarrollador Full Stack",
+    company: "Meeting Lawyers",
+    description: [
+      "Desarrollo backend en Node.js de la plataforma B2B2C de asesoramiento legal digital que aseguradoras, bancos y telcos ofrecen a sus clientes y empleados.",
+      "Comunicación en tiempo real con Socket.IO para el chat y la videollamada entre usuarios y abogados.",
+      "Nuevas funcionalidades e integraciones con las empresas cliente.",
+    ],
+    link: "https://meetinglawyers.com/",
+  },
+  {
+    date: "Enero 2024 - Junio 2026",
+    title: "Desarrollador Full Stack",
+    company: "Clickedu (Sanoma Learning)",
+    description: [
+      "Planificación e implementación de la infraestructura de los nuevos proyectos con Symfony 6.4 y Angular 20.",
+      "Monorepo Nx de componentes con Storybook, definido junto a UX/UI e integrado como Web Components en la aplicación legacy.",
+      "Miembro del comité de arquitectura que define la estructura base de los proyectos (DDD, arquitectura hexagonal).",
+    ],
+    link: "https://clickedu.net/",
+  },
+  {
+    date: "Junio 2020 - Diciembre 2023",
+    title: "Desarrollador Full Stack",
+    company: "Universidad Isabel I",
+    description: [
+      "Mantenimiento de la aplicación legacy en PHP 5.4 y nuevas funcionalidades con Symfony 4.4 y Vue 2.",
+      "Integración de APIs externas y despliegues en varios entornos con GitFlow.",
+      "Campus virtual para la Fundación ASTI (TalentGirl), con integraciones de Stripe, Bizneo e ISIC.",
+    ],
+    link: "https://www.ui1.es",
+  },
+  {
+    date: "Abril 2018 - Marzo 2020",
+    title: "Atención al cliente y logística",
+    company: "Farmaferoles",
+    description: [
+      "Atención al público en farmacia y asesoramiento sobre productos de farmacia y parafarmacia.",
+      "Gestión de pedidos, control de inventario y recepción de mercancía.",
+    ],
+    link: "https://www.farmaferoles.es",
+  },
+  {
+    date: "Julio 2007 - Abril 2017",
+    title: "Atención al cliente y logística",
+    company: "Ascaso Factory",
+    description: [
+      "Soporte técnico de cafeteras espresso profesionales y domésticas: incidencias, uso, mantenimiento y garantías.",
+      "Logística de pedidos, control de stock y envíos nacionales e internacionales.",
+    ],
+    link: "https://www.ascaso.com",
+  },
+];
+---
+
+<ol class="relative mt-16">
+  {
+    EXPERIENCE.map((experience) => (
+      <li>
+        <ExperienceItem {...experience} />
+      </li>
+    ))
+  }
+</ol>

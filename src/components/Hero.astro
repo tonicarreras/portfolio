@@ -1,0 +1,61 @@
+---
+const personalImageAlt = "Toni Carreras";
+import Badge from "@/components/Badge.astro";
+import LinkedInIcon from "@/components/icons/LinkedIn.astro";
+import MailIcon from "@/components/icons/Mail.astro";
+import GitHubIcon from "@/components/icons/GitHub.astro";
+import SocialPill from "@/components/SocialPill.astro";
+---
+
+<div class="max-w-xl">
+  <div class="flex flex-col gap-6 mb-4">
+    <div class="flex">
+      <img
+        class="rounded-full shadow-lg size-13 mr-4"
+        src="/duck.webp"
+        alt={personalImageAlt}
+        width="52"
+        height="52"
+      />
+      <Badge variant="success">Trabajando en Meeting Lawyers</Badge>
+    </div>
+
+    <h1
+      class="flex items-center text-4xl font-bold tracking-tight text-gray-800 sm:text-5xl dark:text-white"
+    >
+      Hola, soy Toni <span class="text-3xl ml-2">👋</span>
+    </h1>
+
+    <p
+      class="mt-6 text-xl text-gray-800 dark:[&>strong]:text-yellow-200 [&>strong]:text-blue-800 [&>strong]:font-semibold dark:text-gray-300"
+    >
+      Desarrollador <strong>Full Stack</strong> en Barcelona con más de 6 años
+      construyendo aplicaciones web con <strong>Angular</strong>,
+      <strong>Symfony</strong> y <strong>Node.js</strong>. Me importa tanto la
+      arquitectura del backend (DDD, hexagonal) como el detalle de la interfaz.
+      Ahora desarrollo el chat y la videollamada en tiempo real de
+      <strong>Meeting Lawyers</strong>.
+    </p>
+
+    <nav class="flex flex-wrap gap-4 mt-8">
+      <a
+        href="/curriculum"
+        class="rounded-full bg-[#0a2540] px-5 py-3 text-sm font-semibold text-white shadow-sm hover:bg-blue-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 dark:bg-yellow-500 dark:hover:bg-yellow-600"
+      >
+        Ver mi currículum
+      </a>
+      <SocialPill href="mailto:antoniocarrerasalarcon@gmail.com">
+        <MailIcon class="size-4" />
+        Escríbeme
+      </SocialPill>
+      <SocialPill href="https://www.linkedin.com/in/antoniocarrerasalarcon">
+        <LinkedInIcon class="size-4" />
+        LinkedIn
+      </SocialPill>
+      <SocialPill href="https://github.com/tonicarreras">
+        <GitHubIcon class="size-4" />
+        GitHub
+      </SocialPill>
+    </nav>
+  </div>
+</div>
