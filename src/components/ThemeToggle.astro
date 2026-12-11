@@ -10,20 +10,17 @@ const THEMES = [
 ];
 ---
 
-<span class="relative inline-flex overflow-hidden rounded-full p-[1px] ">
-  <span
-    class="absolute inset-[-1000%] animate-[spin_2s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#38BDF8_0%,#0C4A6E_50%,#38BDF8_100%)]"
-  ></span>
+<span class="relative inline-flex">
   <button
     id="theme-toggle-btn"
     type="button"
     aria-haspopup="menu"
     aria-expanded="false"
     aria-controls="themes-menu"
-    class="inline-flex items-center justify-center w-full px-3 py-1 text-sm rounded-full cursor-pointer backdrop-blur-3xl whitespace-nowrap text-sky-800 bg-[#0a2540] hover:bg-blue-900 dark:bg-gray-800 dark:text-sky-200 border-none hover:scale-105 transition relative"
+    class="relative grid size-10 cursor-pointer place-items-center rounded-full border border-black/5 bg-white/70 shadow-sm backdrop-blur-md transition-colors hover:bg-white dark:border-white/10 dark:bg-gray-900/60 dark:hover:bg-gray-800"
   >
     <span class="sr-only">Cambiar tema</span>
-    <SunIcon id="light" class="theme-toggle-icon size-5 transition-all" />
+    <SunIcon id="light" class="theme-toggle-icon absolute size-5 transition-all" />
     <MoonIcon
       id="dark"
       class="theme-toggle-icon absolute size-5 transition-all"
@@ -37,7 +34,7 @@ const THEMES = [
 
 <div
   id="themes-menu"
-  class="absolute hidden scale-80 top-8 right-0 text-sm p-1 min-w-[8rem] rounded-md border border-gray-100 bg-white/90 dark:bg-gray-900/90 dark:border-gray-500/20 shadow-[0_3px_10px_rgb(0,0,0,0.2)] backdrop-blur-md"
+  class="absolute hidden scale-80 top-12 right-0 text-sm p-1 min-w-[8rem] rounded-md border border-gray-100 bg-white/90 dark:bg-gray-900/90 dark:border-gray-500/20 shadow-[0_3px_10px_rgb(0,0,0,0.2)] backdrop-blur-md"
 >
   <ul role="menu">
     {
