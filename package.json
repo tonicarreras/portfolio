@@ -9,11 +9,11 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/ts-plugin": "^1.10.5",
-    "@fontsource-variable/onest": "^5.2.11",
-    "@tailwindcss/vite": "^4.1.17",
-    "astro": "^5.15.4",
-    "astro-vtbot": "^2.1.9",
-    "tailwindcss": "^4.1.17"
+    "@astrojs/ts-plugin": "^1.11.1",
+    "@fontsource-variable/onest": "^5.3.2",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.0",
+    "astro-vtbot": "^3.1.0",
+    "tailwindcss": "^4.3.5"
   }
 }
