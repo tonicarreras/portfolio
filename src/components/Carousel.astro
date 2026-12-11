@@ -1,6 +1,4 @@
 ---
-// Carousel.astro
-// Carousel.astro
 const photos = [
   { src: "/img/cope.jpg", alt: "Casas de colores en Copenhague" },
   { src: "/img/olas.jpg", alt: "Olas rompiendo con fuerza en la costa durante una tormenta" },
@@ -32,6 +30,7 @@ const photos = [
                         <img
                             src={photo.src}
                             alt={photo.alt}
+                            loading="lazy"
                             class="w-full h-[400px] md:h-[500px] object-cover"
                         />
                     </div>

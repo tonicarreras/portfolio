@@ -13,21 +13,47 @@ interface Props {
 }
 
 const { description, title } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang="es" class="bg-[#fbfbfc] dark:bg-gray-950">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="author" content="Toni Carreras" />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL("/tonicarreras.webp", canonical)} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Aplica el tema antes de pintar para evitar el parpadeo en modo oscuro -->
+    <script is:inline>
+      (() => {
+        const pref = localStorage.getItem("theme") ?? "system";
+        const dark =
+          pref === "dark" ||
+          (pref === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.classList.toggle("dark", dark);
+      })();
+    </script>
     <ClientRouter />
     <ReplacementSwap />
   </head>
 
   <body class="relative min-h-screen flex flex-col">
+    <a
+      href="#contenido"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-white focus:px-4 focus:py-2 focus:text-gray-900"
+    >
+      Saltar al contenido
+    </a>
     <div
       class="fixed inset-0 z-[-2] bg-gray-200 dark:bg-gray-950
       bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(217,216,255,0.5),rgba(255,255,255,0.9))]
@@ -37,7 +63,7 @@ const { description, title } = Astro.props;
     </div>
     <div data-vtbot-replace="content">
       <Header />
-      <main class="flex-grow w-full">
+      <main id="contenido" class="flex-grow w-full">
         <slot />
       </main>
       <Footer />

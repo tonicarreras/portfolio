@@ -3,7 +3,11 @@ import SunIcon from "./icons/Sun.astro";
 import MoonIcon from "./icons/Moon.astro";
 import SystemIcon from "./icons/System.astro";
 
-const THEMES = ["Light", "Dark", "System"];
+const THEMES = [
+  { value: "light", label: "Claro" },
+  { value: "dark", label: "Oscuro" },
+  { value: "system", label: "Sistema" },
+];
 ---
 
 <span class="relative inline-flex overflow-hidden rounded-full p-[1px] ">
@@ -11,11 +15,14 @@ const THEMES = ["Light", "Dark", "System"];
     class="absolute inset-[-1000%] animate-[spin_2s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#38BDF8_0%,#0C4A6E_50%,#38BDF8_100%)]"
   ></span>
   <button
-    transition:persist
     id="theme-toggle-btn"
+    type="button"
+    aria-haspopup="menu"
+    aria-expanded="false"
+    aria-controls="themes-menu"
     class="inline-flex items-center justify-center w-full px-3 py-1 text-sm rounded-full cursor-pointer backdrop-blur-3xl whitespace-nowrap text-sky-800 bg-[#0a2540] hover:bg-blue-900 dark:bg-gray-800 dark:text-sky-200 border-none hover:scale-105 transition relative"
   >
-    <span class="sr-only">Elige el tema</span>
+    <span class="sr-only">Cambiar tema</span>
     <SunIcon id="light" class="theme-toggle-icon size-5 transition-all" />
     <MoonIcon
       id="dark"
@@ -29,15 +36,21 @@ const THEMES = ["Light", "Dark", "System"];
 </span>
 
 <div
-  transition:persist
   id="themes-menu"
   class="absolute hidden scale-80 top-8 right-0 text-sm p-1 min-w-[8rem] rounded-md border border-gray-100 bg-white/90 dark:bg-gray-900/90 dark:border-gray-500/20 shadow-[0_3px_10px_rgb(0,0,0,0.2)] backdrop-blur-md"
 >
-  <ul>
+  <ul role="menu">
     {
-      THEMES.map((theme) => (
-        <li class="themes-menu-option text-gray-800 dark:text-white px-2 py-1.5 cursor-default hover:bg-neutral-400/40 dark:hover:bg-gray-500/50 rounded-sm">
-          {theme}
+      THEMES.map(({ value, label }) => (
+        <li role="none">
+          <button
+            type="button"
+            role="menuitemradio"
+            data-theme-value={value}
+            class="themes-menu-option w-full text-left text-gray-800 dark:text-white px-2 py-1.5 cursor-pointer hover:bg-neutral-400/40 dark:hover:bg-gray-500/50 rounded-sm aria-checked:font-semibold"
+          >
+            {label}
+          </button>
         </li>
       ))
     }
@@ -64,74 +77,64 @@ const THEMES = ["Light", "Dark", "System"];
 </style>
 
 <script is:inline>
-  let remove = null;
-  const matchMedia = window.matchMedia("(prefers-color-scheme: dark)");
-  const themesMenu = document.getElementById("themes-menu");
+  (() => {
+    const media = matchMedia("(prefers-color-scheme: dark)");
+    const ICON_COLORS = { light: "#fbbf24", dark: "#60a5fa", system: "#a78bfa" };
+    const getPref = () => localStorage.getItem("theme") ?? "system";
 
-  const getThemePreference = () => {
-    if (typeof localStorage !== "undefined") {
-      return localStorage.getItem("theme") ?? "system";
-    }
+    const apply = () => {
+      const pref = getPref();
+      const dark = pref === "dark" || (pref === "system" && media.matches);
+      document.documentElement.classList.toggle("dark", dark);
 
-    return window.matchMedia("(prefers-color-scheme: dark)").matches
-      ? "dark"
-      : "light";
-  };
-
-  const updateIcon = (themePreference) => {
-    document.querySelectorAll(".theme-toggle-icon").forEach((element) => {
-      const isActive = element.id === themePreference;
-      element.style.scale = isActive ? "1" : "0";
-      
-      if (isActive) {
-        if (element.id === "light") {
-          element.style.color = "#fbbf24"; // amarillo para sol
-        } else if (element.id === "dark") {
-          element.style.color = "#60a5fa"; // azul claro para luna
-        } else if (element.id === "system") {
-          element.style.color = "#a78bfa"; // púrpura para system
-        }
-      }
-    });
-  };
-
-  const updateTheme = () => {
-    if (remove != null) {
-      remove();
-    }
-    matchMedia.addEventListener("change", updateTheme);
-    remove = () => {
-      matchMedia.removeEventListener("change", updateTheme);
+      document.querySelectorAll(".theme-toggle-icon").forEach((el) => {
+        const active = el.id === pref;
+        el.style.scale = active ? "1" : "0";
+        if (active) el.style.color = ICON_COLORS[pref];
+      });
+      document.querySelectorAll(".themes-menu-option").forEach((el) => {
+        el.setAttribute("aria-checked", String(el.dataset.themeValue === pref));
+      });
     };
 
-    const themePreference = getThemePreference();
-    const isDark =
-      themePreference === "dark" ||
-      (themePreference === "system" && matchMedia.matches);
+    const setOpen = (open) => {
+      document.getElementById("themes-menu")?.classList.toggle("open", open);
+      document.getElementById("theme-toggle-btn")?.setAttribute("aria-expanded", String(open));
+    };
 
-    updateIcon(themePreference);
-    document.documentElement.classList[isDark ? "add" : "remove"]("dark");
-  };
+    // Se vuelve a enlazar tras cada navegación porque el header se reemplaza
+    const bind = () => {
+      const btn = document.getElementById("theme-toggle-btn");
+      if (!btn) return;
 
-  updateTheme();
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        setOpen(!document.getElementById("themes-menu")?.classList.contains("open"));
+      });
 
-  document.addEventListener("click", () => themesMenu.classList.remove("open"));
+      document.querySelectorAll(".themes-menu-option").forEach((el) => {
+        el.addEventListener("click", () => {
+          localStorage.setItem("theme", el.dataset.themeValue);
+          apply();
+          setOpen(false);
+          btn.focus();
+        });
+      });
 
-  document.getElementById("theme-toggle-btn").addEventListener("click", (e) => {
-    e.stopPropagation();
-    const isClosed = !themesMenu.classList.contains("open");
-    themesMenu.classList[isClosed ? "add" : "remove"]("open");
-  });
+      apply();
+    };
 
-  document.querySelectorAll(".themes-menu-option").forEach((element) => {
-    element.addEventListener("click", (e) => {
-      localStorage.setItem("theme", e.target.innerText.toLowerCase().trim());
-      updateTheme();
-    });
-  });
+    if (!window.__themeToggleReady) {
+      window.__themeToggleReady = true;
+      media.addEventListener("change", apply);
+      document.addEventListener("click", () => setOpen(false));
+      document.addEventListener("keydown", (e) => e.key === "Escape" && setOpen(false));
+      document.addEventListener("astro:after-swap", () => {
+        bind();
+        window.scrollTo({ left: 0, top: 0, behavior: "instant" });
+      });
+    }
 
-  document.addEventListener("astro:after-swap", () => {
-    updateTheme();
-    window.scrollTo({ left: 0, top: 0, behavior: "instant" });
-  });
+    bind();
+  })();
 </script>

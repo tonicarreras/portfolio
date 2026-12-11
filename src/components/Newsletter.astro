@@ -32,7 +32,7 @@ const posts = [
         Últimas publicaciones
       </h2>
       <p class="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-        Artículos sobre desarrollo web, tecnología y mejores prácticas
+        Notas sobre lo que aprendo: arquitectura, Angular y sistemas de diseño
       </p>
     </div>
 
@@ -107,7 +107,10 @@ const posts = [
 <!-- Modal -->
 <div
   id="post-modal"
-  class="modal-overlay hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="modal-title"
+  class="modal-overlay hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4"
 >
   <div
     class="modal-content bg-white dark:bg-gray-800 rounded-lg max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl"
@@ -122,6 +125,7 @@ const posts = [
         </span>
         <button
           id="modal-close"
+          aria-label="Cerrar"
           class="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 transition-colors"
         >
           <svg
