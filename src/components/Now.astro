@@ -1,11 +1,4 @@
 ---
-import Angular from "./icons/Angular.astro";
-import NodeJs from "./icons/NodeJs.astro";
-import SocketIo from "./icons/SocketIo.astro";
-import Symfony from "./icons/Symfony.astro";
-import TypeScript from "./icons/TypeScript.astro";
-import Nx from "./icons/Nx.astro";
-import Docker from "./icons/Docker.astro";
 
 const ITEMS = [
   {
@@ -26,15 +19,6 @@ const ITEMS = [
   },
 ];
 
-const TECH = [
-  { name: "Node.js", icon: NodeJs, class: "bg-[#215732] text-white" },
-  { name: "Socket.IO", icon: SocketIo, class: "bg-black text-white" },
-  { name: "TypeScript", icon: TypeScript, class: "bg-[#3178C6] text-white" },
-  { name: "Angular", icon: Angular, class: "bg-[#1D143A] text-white" },
-  { name: "Symfony", icon: Symfony, class: "bg-black text-white" },
-  { name: "Nx", icon: Nx, class: "bg-black text-white" },
-  { name: "Docker", icon: Docker, class: "bg-[#3E6E93] text-white" },
-];
 ---
 
 <section class="w-full">
@@ -80,28 +64,4 @@ const TECH = [
     }
   </ul>
 
-  <div class="mt-12">
-    <h3 class="mb-4 text-lg font-semibold text-gray-800 dark:text-gray-100">
-      Con qué trabajo a diario
-    </h3>
-    <ul class="flex flex-wrap gap-3">
-      {
-        TECH.map(({ name, icon: Icon, class: tagClass }) => (
-          <li class={`flex items-center gap-x-2 rounded-full px-4 py-2 text-sm ring-1 ring-black/5 dark:ring-white/15 ${tagClass}`}>
-            <Icon class="size-5" />
-            {name}
-          </li>
-        ))
-      }
-    </ul>
-    <a
-      href="/curriculum#proyectos"
-      class="mt-6 inline-flex items-center gap-1 text-sm font-medium text-blue-800 hover:text-yellow-700 dark:text-yellow-400 dark:hover:text-yellow-300"
-    >
-      Ver el stack completo en el currículum
-      <svg class="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-      </svg>
-    </a>
-  </div>
 </section>
