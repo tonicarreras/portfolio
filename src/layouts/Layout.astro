@@ -61,7 +61,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
       aria-hidden="true"
     >
     </div>
-    <div data-vtbot-replace="content">
+    <div data-vtbot-replace="content" class="flex flex-col flex-grow">
       <Header />
       <main id="contenido" class="flex-grow w-full">
         <slot />
