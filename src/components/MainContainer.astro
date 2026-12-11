@@ -1,11 +1,15 @@
 ---
-const { class: className, id } = Astro.props
+interface Props {
+  class?: string;
+  id?: string;
+}
+
+const { class: className = "", id } = Astro.props;
 ---
 
-<main
+<section
   id={id}
-  data-section={id}
-  class={`main ${className} p-4 scroll-m-20 w-full mx-auto container lg:max-w-4xl md:max-w-2xl`}
+  class:list={["container mx-auto w-full scroll-mt-24 px-4 md:max-w-2xl lg:max-w-4xl", className]}
 >
   <slot />
-</main>
+</section>

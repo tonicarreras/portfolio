@@ -1,61 +1,60 @@
 ---
-const personalImageAlt = "Toni Carreras";
-import Badge from "@/components/Badge.astro";
 import LinkedInIcon from "@/components/icons/LinkedIn.astro";
 import MailIcon from "@/components/icons/Mail.astro";
 import GitHubIcon from "@/components/icons/GitHub.astro";
 import SocialPill from "@/components/SocialPill.astro";
 ---
 
-<div class="max-w-xl">
-  <div class="flex flex-col gap-6 mb-4">
-    <div class="flex">
-      <img
-        class="rounded-full shadow-lg size-13 mr-4"
-        src="/duck.webp"
-        alt={personalImageAlt}
-        width="52"
-        height="52"
-      />
-      <Badge variant="success">Trabajando en Meeting Lawyers</Badge>
-    </div>
-
-    <h1
-      class="flex items-center text-4xl font-bold tracking-tight text-gray-800 sm:text-5xl dark:text-white"
-    >
-      Hola, soy Toni <span class="text-3xl ml-2">👋</span>
-    </h1>
-
+<div class="max-w-2xl">
+  <div class="flex items-center gap-4">
+    <img
+      class="size-14 rounded-full ring-2 ring-white shadow-md dark:ring-white/10"
+      src="/duck.webp"
+      alt=""
+      width="56"
+      height="56"
+    />
     <p
-      class="mt-6 text-xl text-gray-800 dark:[&>strong]:text-yellow-200 [&>strong]:text-blue-800 [&>strong]:font-semibold dark:text-gray-300"
+      class="inline-flex items-center gap-2 rounded-full border border-emerald-600/20 bg-emerald-50 px-3 py-1 text-sm text-emerald-800 dark:border-emerald-400/20 dark:bg-emerald-400/10 dark:text-emerald-200"
     >
-      Desarrollador <strong>Full Stack</strong> en Barcelona con más de 6 años
-      construyendo aplicaciones web con <strong>Angular</strong>,
-      <strong>Symfony</strong> y <strong>Node.js</strong>. Me importa tanto la
-      arquitectura del backend (DDD, hexagonal) como el detalle de la interfaz.
-      Ahora desarrollo el chat y la videollamada en tiempo real de
-      <strong>Meeting Lawyers</strong>.
+      <span class="relative flex size-2" aria-hidden="true">
+        <span class="absolute inline-flex size-full animate-ping rounded-full bg-emerald-500 opacity-60"></span>
+        <span class="relative inline-flex size-2 rounded-full bg-emerald-500"></span>
+      </span>
+      Trabajando en Meeting Lawyers
     </p>
-
-    <nav class="flex flex-wrap gap-4 mt-8">
-      <a
-        href="/curriculum"
-        class="rounded-full bg-[#0a2540] px-5 py-3 text-sm font-semibold text-white shadow-sm hover:bg-blue-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 dark:bg-yellow-500 dark:hover:bg-yellow-600"
-      >
-        Ver mi currículum
-      </a>
-      <SocialPill href="mailto:antoniocarrerasalarcon@gmail.com">
-        <MailIcon class="size-4" />
-        Escríbeme
-      </SocialPill>
-      <SocialPill href="https://www.linkedin.com/in/antoniocarrerasalarcon">
-        <LinkedInIcon class="size-4" />
-        LinkedIn
-      </SocialPill>
-      <SocialPill href="https://github.com/tonicarreras">
-        <GitHubIcon class="size-4" />
-        GitHub
-      </SocialPill>
-    </nav>
   </div>
+
+  <h1 class="mt-8 text-5xl font-bold tracking-tight text-gray-900 sm:text-6xl dark:text-white">
+    Hola, soy Toni
+  </h1>
+  <p class="mt-3 text-xl font-medium text-blue-800 sm:text-2xl dark:text-yellow-300">
+    Desarrollador Full Stack en Barcelona
+  </p>
+
+  <p
+    class="mt-6 text-lg leading-relaxed text-gray-700 dark:text-gray-300 [&>strong]:font-semibold [&>strong]:text-gray-900 dark:[&>strong]:text-white"
+  >
+    Más de 6 años construyendo aplicaciones web con <strong>Angular</strong>,
+    <strong>Symfony</strong> y <strong>Node.js</strong>. Me importa tanto la
+    arquitectura del backend (DDD, hexagonal) como el detalle de la interfaz.
+    Ahora desarrollo el chat y la videollamada en tiempo real de
+    <strong>Meeting Lawyers</strong>.
+  </p>
+
+  <nav aria-label="Contacto" class="mt-10 flex flex-wrap items-center gap-2 sm:gap-3">
+    <SocialPill href="/curriculum" variant="primary">Ver currículum</SocialPill>
+    <SocialPill href="mailto:antoniocarrerasalarcon@gmail.com">
+      <MailIcon class="hidden size-4 sm:block" />
+      Escríbeme
+    </SocialPill>
+    <div class="flex gap-2 sm:gap-3">
+      <SocialPill href="https://www.linkedin.com/in/antoniocarrerasalarcon" variant="icon" label="LinkedIn">
+        <LinkedInIcon class="size-5" />
+      </SocialPill>
+      <SocialPill href="https://github.com/tonicarreras" variant="icon" label="GitHub">
+        <GitHubIcon class="size-5" />
+      </SocialPill>
+    </div>
+  </nav>
 </div>

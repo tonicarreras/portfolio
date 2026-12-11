@@ -13,21 +13,23 @@ import TitleSection from "@/components/TitleSection.astro";
     title="Currículum | Toni Carreras | Portfolio"
     description="Experiencia y stack de Toni Carreras: Node.js en Meeting Lawyers, Symfony y Angular en Clickedu y en la Universidad Isabel I."
 >
-    <MainContainer class="pt-28 pb-16 md:py-36">
-        <MainContainer id="experiencia">
-            <TitleSection>
-                <Briefcase class="size-8" />
-                Experiencia laboral
-            </TitleSection>
-            <Experience />
-        </MainContainer>
+    <MainContainer id="experiencia" class="pt-28 md:pt-36">
+        <TitleSection as="h1">
+            <Briefcase class="size-8" />
+            Experiencia laboral
+        </TitleSection>
+        <p class="mt-4 max-w-2xl text-lg leading-relaxed text-gray-700 dark:text-gray-300">
+            Más de 6 años como desarrollador Full Stack, de aplicaciones PHP
+            legacy a plataformas en tiempo real con Node.js.
+        </p>
+        <Experience />
+    </MainContainer>
 
-        <MainContainer id="proyectos">
-            <TitleSection>
-                <CodeIcon class="size-7" />
-                Con qué trabajo
-            </TitleSection>
-            <Stack />
-        </MainContainer>
+    <MainContainer id="proyectos" class="mt-24 pb-16">
+        <TitleSection>
+            <CodeIcon class="size-7" />
+            Con qué trabajo
+        </TitleSection>
+        <Stack />
     </MainContainer>
 </Layout>
