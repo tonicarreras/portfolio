@@ -1,6 +1,7 @@
 ---
 // Header.astro
 import ThemeToggle from "./ThemeToggle.astro";
+import SpotifyButton from "./SpotifyButton.astro";
 const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
 
 const navItems = [
@@ -11,11 +12,11 @@ const navItems = [
 ---
 
 <header class="fixed top-0 z-10 w-full mx-auto p-4 mt-2">
-  <div class="relative flex items-center justify-end">
+  <div class="relative flex items-center justify-between gap-2 sm:justify-end">
     <nav
       aria-label="Principal"
-      class="absolute left-1/2 -translate-x-1/2
-             flex px-2 text-sm font-medium rounded-full
+      class="sm:absolute sm:left-1/2 sm:-translate-x-1/2
+             flex px-1 sm:px-2 text-sm font-medium rounded-full
              border border-black/5 bg-white/70 shadow-sm backdrop-blur-md
              dark:border-white/10 dark:bg-gray-900/60
              text-gray-600 dark:text-gray-300 justify-center items-center"
@@ -23,7 +24,7 @@ const navItems = [
       {
         navItems.map((link) => (
           <a
-            class={`relative text-nowrap block px-3 py-2 transition-colors hover:text-gray-900 dark:hover:text-white ${
+            class={`relative text-nowrap block px-2.5 sm:px-3 py-2 transition-colors hover:text-gray-900 dark:hover:text-white ${
               currentPath === link.url ? "text-blue-800 dark:text-yellow-300" : ""
             }`}
             href={link.url}
@@ -35,6 +36,9 @@ const navItems = [
       }
     </nav>
 
-    <ThemeToggle/>
+    <div class="flex items-center gap-2">
+      <SpotifyButton />
+      <ThemeToggle />
+    </div>
   </div>
 </header>
